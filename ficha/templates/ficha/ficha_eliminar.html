@@ -1,0 +1,21 @@
+{% extends 'ficha/base.html' %}
+
+{% block content %}
+<div class="container mt-5 d-flex justify-content-center">
+    <div class="card shadow-lg w-50">
+        <div class="card-header bg-danger text-white">
+            <h3 class="mb-0">Eliminar Ficha</h3>
+        </div>
+        <div class="card-body">
+            <p>¿Estás seguro que deseas eliminar la ficha de <strong>{{ ficha.nombre }} {{ ficha.apellidos }}</strong>?</p>
+        </div>
+        <div class="card-footer d-flex justify-content-between">
+            <form method="post">
+                {% csrf_token %}
+                <button type="submit" class="btn btn-danger">🗑️ Confirmar eliminación</button>
+            </form>
+            <a href="{% url 'fichas_lista' %}" class="btn btn-secondary">⬅️ Cancelar</a>
+        </div>
+    </div>
+</div>
+{% endblock %}

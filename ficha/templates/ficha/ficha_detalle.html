@@ -1,0 +1,74 @@
+{% extends 'ficha/base.html' %}
+
+{% block title %}Ficha de {{ ficha.nombre }} {{ ficha.apellidos }}{% endblock %}
+
+{% block content %}
+<div class="container mt-5">
+    <h2 class="mb-4 text-center">Ficha de {{ ficha.nombre }} {{ ficha.apellidos }}</h2>
+
+    <div class="row g-4">
+        <div class="col-md-6">
+            <div class="card shadow-sm">
+                <div class="card-header bg-primary text-white">Datos Personales</div>
+                <div class="card-body">
+                    <p><strong>Apellidos:</strong> {{ ficha.apellidos }}</p>
+                    <p><strong>Nombre:</strong> {{ ficha.nombre }}</p>
+                    <p><strong>Curso:</strong> {{ ficha.curso }} {{ ficha.letra_o_especialidad }}</p>
+                    <p><strong>Sexo:</strong> {{ ficha.get_sexo_display }}</p>
+                    <p><strong>Fecha de nacimiento:</strong> {{ ficha.fecha_nacimiento }}</p>
+                    <p><strong>Pasaporte:</strong> {{ ficha.pasaporte }}</p>
+                    {% if ficha.foto %}
+                        <p><strong>Foto:</strong><br>
+                            <img src="{{ ficha.foto.url }}" class="img-fluid rounded" alt="Foto">
+                        </p>
+                    {% endif %}
+
+
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6">
+            <div class="card shadow-sm">
+                <div class="card-header bg-info text-white">Contacto</div>
+                <div class="card-body">
+                    <p><strong>Dirección:</strong> {{ ficha.direccion }}</p>
+                    <p><strong>Teléfono privado:</strong> {{ ficha.telefono_privado }}</p>
+                    <p><strong>Móvil:</strong> {{ ficha.movil }}</p>
+                    <p><strong>Email alumno:</strong> {{ ficha.email_alumno }}</p>
+                    <p><strong>Email padres:</strong> {{ ficha.email_padres }}</p>
+                </div>
+            </div>
+
+            <div class="card shadow-sm mt-3">
+                <div class="card-header bg-secondary text-white">Familia y Mascotas</div>
+                <div class="card-body">
+                    <p><strong>Profesión del padre:</strong> {{ ficha.profesion_padre }}</p>
+                    <p><strong>Profesión de la madre:</strong> {{ ficha.profesion_madre }}</p>
+                    <p><strong>Edad hermanos:</strong> {{ ficha.edad_hermanos }}</p>
+                    <p><strong>Edad hermanas:</strong> {{ ficha.edad_hermanas }}</p>
+                    <p><strong>Mascota:</strong> {{ ficha.mascota }}</p>
+                    <p><strong>Otra mascota:</strong> {{ ficha.otra_mascota }}</p>
+                </div>
+            </div>
+
+            <div class="card shadow-sm mt-3">
+                <div class="card-header bg-success text-white">Salud y Preferencias</div>
+                <div class="card-body">
+                    <p><strong>Problemas de salud:</strong> {{ ficha.problemas_salud }}</p>
+                    <p><strong>Vegetariano:</strong> {% if ficha.vegetariano %}Sí{% else %}No{% endif %}</p>
+                    <p><strong>Preferencia intercambio:</strong> {{ ficha.get_preferencia_intercambio_display }}</p>
+                    <p><strong>Puede alojar dos alumnos:</strong> {% if ficha.puedo_alojar_dos %}Sí{% else %}No{% endif %}</p>
+                    <p><strong>Larga duración:</strong> {% if ficha.larga_duracion %}Sí{% else %}No{% endif %}</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="mt-4 d-flex justify-content-center gap-2">
+        <a href="{% url 'ficha_editar' ficha.id %}" class="btn btn-warning">✏️ Editar</a>
+        <a href="{% url 'ficha_eliminar' ficha.id %}" class="btn btn-danger">🗑️ Eliminar</a>
+        <a href="{% url 'fichas_lista' %}" class="btn btn-secondary">⬅️ Volver al listado</a>
+    </div>
+</div>
+{% endblock %}

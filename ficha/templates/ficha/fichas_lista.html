@@ -1,0 +1,41 @@
+{% extends 'ficha/base.html' %}
+
+{% block title %}Lista de Fichas{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2>Lista de Fichas</h2>
+    <a href="{% url 'ficha_crear' %}" class="btn btn-success"><i class="bi bi-plus-circle"></i> Nueva Ficha</a>
+</div>
+
+<table class="table table-striped table-hover shadow-sm">
+    <thead class="table-primary">
+        <tr>
+            <th>Apellido</th>
+            <th>Nombre</th>
+            <th>Curso</th>
+            <th>Sexo</th>
+            <th>Opciones</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for ficha in fichas %}
+        <tr>
+            <td>{{ ficha.apellidos }}</td>
+            <td>{{ ficha.nombre }}</td>
+            <td>{{ ficha.curso.nombre }} {% if ficha.letra_o_especialidad %}{{ ficha.letra_o_especialidad }}{% endif %}</td>
+            <td>{{ ficha.get_sexo_display }}</td>
+            <td>
+                <a href="{% url 'ficha_detalle' ficha.pk %}" class="btn btn-info btn-sm"><i class="bi bi-eye-fill"></i></a>
+                <a href="{% url 'ficha_editar' ficha.pk %}" class="btn btn-warning btn-sm"><i class="bi bi-pencil-fill"></i></a>
+                <a href="{% url 'ficha_eliminar' ficha.pk %}" class="btn btn-danger btn-sm"><i class="bi bi-trash-fill"></i></a>
+            </td>
+        </tr>
+        {% empty %}
+        <tr>
+            <td colspan="5" class="text-center">No hay fichas registradas.</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}
